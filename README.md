@@ -1,49 +1,182 @@
 # Business Transaction Insights
 
-A small Python CLI project for turning transaction-like CSV data into a compact business insight report.
+A small Python CLI for business-oriented transaction analysis.
 
-The project focuses on practical questions a small business might ask about its transactions: cashflow, monthly trends, expense structure, revenue sources, recurring payments, unusual transactions, and basic data quality issues.
+This project is designed for transaction-like CSV data from a small business or from a synthetic business scenario. It focuses on descriptive analysis: cashflow, business lines, seasonal product activity, customer segments, and product or service mix.
 
-This is not banking automation, tax software, or financial advice. It is a portfolio project for business-oriented data analysis with Python.
+It is not tax software, not banking automation, not accounting software, and not financial advice.
 
 ## Why This Project Exists
 
-Many portfolio analytics projects either stay too abstract or jump too quickly into dashboards. This project is intentionally grounded in a realistic small-business workflow: start with a transaction export, clean it up, and turn it into something a business owner or analyst can review.
+Many portfolio projects either stay too abstract or jump too quickly into dashboards. This project stays closer to a realistic business-analysis workflow: start with transaction-like data, keep the logic readable, and generate a report that answers practical business questions.
 
-The long-term goal is to show how readable Python code can convert transaction-like data into useful operational reporting without pretending to be accounting software.
-
-## Business Questions This Project Will Eventually Answer
-
-- How much cash came in and went out each month?
-- Which business lines are growing or showing seasonal patterns?
-- Which expense categories are taking the largest share of spend?
-- Which clients or channels drive the most revenue?
-- Which payments look recurring?
-- Which transactions look unusual relative to normal behavior?
-- What data quality issues should be reviewed before deeper analysis?
+The code is intentionally small and testable. The goal is to show clear Python analysis patterns rather than broad platform features.
 
 ## Phase 3.2 Status
 
-Phase 3.2 adds time-trend, business-line, and early seasonal demand signal analytics:
+Phase 3.2 includes:
 
-- a Python CLI loads a synthetic transaction CSV with `pandas`
-- a Markdown report includes monthly trend analysis, month-over-month changes, business-line summaries, and simple seasonal pattern highlights
-- the report now includes early seasonal demand signals, seasonal customer segment summaries, seasonal product mix, and the best non-peak seasonal contribution month
-- reusable analysis functions are available for cashflow, business-line, and time-series reporting
-- the example dataset is generated from a deterministic scenario-based synthetic data generator
-- focused tests cover CSV loading, analysis outputs, seasonal peaks, and report generation
+- deterministic synthetic transaction data generation
+- cashflow summaries and month-over-month changes
+- business-line summaries and net contribution views
+- seasonal demand by month
+- seasonal customer segment summaries
+- seasonal product mix summaries
+- deterministic early seasonal demand signal detection
+- Markdown report generation
+- pytest coverage for loader, analysis, reporting, and synthetic data generation
 
-Recurring payments are not implemented yet. Unusual transaction detection is not implemented yet. Data quality notes are not implemented yet. No formal accounting margin calculation is performed. Net contribution is a simple analytical approximation based on inflows and outflows tagged to each `business_line`. Early seasonal demand uses deterministic signal detection, not statistical significance testing.
+## Conceptual Model
+
+The project analyzes a business first, then breaks activity down into business lines, and only then into product and segment views where the data supports that level of detail.
+
+```text
+Business / small company
+└── business_line
+    ├── core_services
+    ├── advisory
+    ├── seasonal_products
+    └── operations
+
+seasonal_products
+└── product_or_service
+    ├── Water Balloons
+    ├── Summer Party Kit
+    └── Outdoor Bundle
+
+seasonal product inflows
+└── customer_segment
+    ├── early_planners
+    ├── peak_season_buyers
+    ├── late_season_buyers
+    └── event_planners
+```
+
+This is primarily a business transaction analysis tool, not a narrow single-product analytics tool. Product-level summaries are supported when the CSV contains clean `product_or_service` and related fields.
+
+## Expected Input Format
+
+The tool expects a CSV file. The most important required or strongly expected columns are:
+
+```text
+transaction_id
+date
+counterparty
+amount
+direction
+category
+business_line
+```
+
+Additional columns used for seasonal and product analysis are:
+
+```text
+customer_segment
+product_or_service
+units
+```
+
+Important column meanings:
+
+- `date`: a parseable transaction date
+- `amount`: a positive transaction magnitude
+- `direction`: `inflow` or `outflow`
+- `business_line`: an analysis grouping such as `core_services`, `advisory`, or `seasonal_products`
+- `product_or_service`: a product or service label used for mix summaries
+- `customer_segment`: a segment label used for customer analysis
+- `units`: units sold for product-like inflow transactions
+
+For a more detailed explanation of expected input data and interpretation limits, see [docs/input_assumptions.md](docs/input_assumptions.md).
+
+## Amount Convention
+
+The project assumes that `amount` is a positive transaction magnitude. Whether the transaction is income or expense is determined by `direction`.
+
+Examples:
+
+```text
+amount=1200.00, direction=outflow
+amount=3200.00, direction=inflow
+```
+
+If negative amounts are mixed into the dataset while `direction` is also used, results can become misleading unless the project is extended to handle signed amounts explicitly.
+
+## What The Tool Can Do
+
+The current version can:
+
+- summarize total income, expenses, and net cashflow
+- show monthly cashflow and month-over-month changes
+- compare business lines by income, expenses, and net contribution
+- summarize seasonal product activity by month
+- summarize seasonal customer segments
+- summarize seasonal product or service mix
+- detect deterministic early seasonal demand signals before the peak month
+- identify the best non-peak seasonal contribution month
+- work with deterministic synthetic data generated by the project
+
+## What The Tool Does Not Do
+
+The current version does not:
+
+- perform formal accounting
+- calculate taxes or VAT
+- connect to bank APIs
+- perform causal inference
+- perform statistical significance testing
+- perform machine learning
+- prove that marketing caused sales
+- calculate true product margins unless product-level costs are provided and supported in future code
+- automatically handle multiple different seasonal business lines
+- automatically detect separate peak months for each individual product
+- split aggregate payout transactions into product-level detail
+- convert currencies
+- validate or deeply clean messy real-world transaction exports
+
+## Net Contribution
+
+Net contribution is not formal accounting margin. In this project it means inflows assigned to a business line minus outflows assigned to the same business line.
+
+This can be useful for rough business insight, but it depends heavily on how accurately expenses are tagged to the correct `business_line`.
+
+## Early Seasonal Demand Signals
+
+The tool detects the seasonal peak month from `seasonal_products` income. Pre-peak demand means `seasonal_products` inflows before that peak month.
+
+The signal label is deterministic:
+
+- `strong`
+- `moderate`
+- `weak`
+- `none`
+
+This is not statistical significance testing. It is a rule-based business summary that depends on correct tagging of `business_line`, `customer_segment`, `product_or_service`, and `units`.
+
+## When Reports Can Be Misleading
+
+Reports can become misleading when:
+
+- negative amounts are mixed with `direction`
+- `direction` contains values other than `inflow` or `outflow`
+- `business_line` names are inconsistent
+- `product_or_service` names are inconsistent
+- aggregate Stripe or payout rows are tagged as one product even though they contain multiple products
+- multiple currencies are mixed without conversion
+- `units` are missing for product-like inflows
+- `customer_segment` values are missing or inconsistently applied
+- expenses are not allocated to the correct business line
+- duplicate transactions are present
+- refunds or chargebacks are not modeled separately
 
 ## Installation
 
-Create a virtual environment, then install the project dependencies:
+Create a virtual environment, then install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-For editable local package installs:
+For an editable local install:
 
 ```bash
 pip install -e .
@@ -51,7 +184,7 @@ pip install -e .
 
 ## Regenerating Example Data
 
-The example CSV is produced by a deterministic generator:
+The example dataset is generated by a deterministic scenario-based generator:
 
 ```bash
 python scripts/generate_example_data.py
@@ -67,7 +200,7 @@ The generator intentionally creates:
 - one duplicate transaction ID
 - one missing category
 
-The generated dataset is large enough to support simple trend and segment analysis scenarios.
+The generated dataset is synthetic and scenario-based. It is large enough to support simple trend and segment analysis in this project.
 
 ## Usage
 
@@ -79,7 +212,7 @@ python -m transaction_insights \
   --output reports/example_report.md
 ```
 
-The command reads the CSV, computes Phase 3.2 cashflow, business-line, and early seasonal demand summaries, builds a Markdown report, creates the output directory if needed, and writes the file to the path you provide.
+The command reads the CSV, computes the current descriptive analytics, builds a Markdown report, creates the output directory if needed, and writes the report to the path you provide.
 
 ## Running Tests
 
@@ -89,16 +222,16 @@ pytest
 
 ## Current Limitations
 
-- The report uses simple deterministic summaries rather than deeper statistical interpretation
-- The synthetic dataset is intentionally small, simplified, and generated for controlled analysis scenarios
-- Early demand signals are deterministic business rules, not statistical significance testing
-- Recurring payment detection is not implemented yet
-- Unusual transaction detection is not implemented yet
-- Data quality notes are not implemented yet
-- No formal accounting margin calculation is performed
-- Net contribution is only an analytical approximation based on tagged business lines
-- No data validation framework exists beyond basic loading and test coverage
-- No HTML, JSON, API, database, or dashboard output is included
+- the project uses descriptive analysis and deterministic signal detection
+- the dataset is synthetic and scenario-based
+- early demand signals are not statistical significance testing
+- recurring payment detection is not implemented yet
+- unusual transaction detection is not implemented yet
+- data quality notes are not implemented yet
+- no formal accounting margin calculation is performed
+- net contribution depends on clean business-line tagging
+- no deep input validation or cleaning pipeline is included yet
+- no HTML, JSON, API, database, or dashboard output is included
 
 ## Planned Next Phases
 
