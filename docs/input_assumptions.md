@@ -63,7 +63,11 @@ These patterns can distort summaries because the current project does not normal
 
 - Net contribution is not formal accounting margin.
 - Early seasonal demand signals are deterministic rules, not statistical significance testing.
+- Likely recurring payment detection works best when `counterparty`, `category`, and `business_line` are applied consistently.
+- Large transaction candidate detection works best when categories are meaningful and not too sparse.
+- Concentration notes depend on counterparties being identified consistently.
 - Aggregate payout rows may hide mixed products or segments.
+- Aggregate payout rows such as Stripe may represent many underlying customers and can make concentration notes less precise.
 - Mixed currencies are not converted.
 - Missing or inconsistent `units` weaken product-level interpretation.
 - Missing or inconsistent `customer_segment` values weaken segment-level interpretation.

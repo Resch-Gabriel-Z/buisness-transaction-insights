@@ -19,6 +19,12 @@ from .analysis import (
     seasonal_segment_summary,
     vendor_concentration,
 )
+from .transaction_insights import (
+    large_transaction_candidates,
+    likely_recurring_payments,
+    revenue_concentration_notes,
+    vendor_concentration_notes,
+)
 
 
 def _format_currency(value: float) -> str:
@@ -52,6 +58,12 @@ def _format_markdown_table(dataframe: pd.DataFrame) -> list[str]:
     return [header, separator, *rows]
 
 
+def _format_notes(notes: list[str], empty_message: str) -> list[str]:
+    if not notes:
+        return [empty_message]
+    return [f"- {note}" for note in notes]
+
+
 def _format_summary_value(key: str, value: object) -> str:
     if value is None:
         return "None"
@@ -83,6 +95,10 @@ def generate_basic_report(dataframe: pd.DataFrame, source_path: str | Path) -> s
     expenses = expense_breakdown(dataframe)
     revenue = revenue_sources(dataframe)
     vendors = vendor_concentration(dataframe)
+    recurring_payments = likely_recurring_payments(dataframe)
+    large_candidates = large_transaction_candidates(dataframe)
+    revenue_notes = revenue_concentration_notes(dataframe)
+    vendor_notes = vendor_concentration_notes(dataframe)
 
     if "date" in dataframe.columns and not dataframe.empty:
         earliest_date = dataframe["date"].min()
@@ -158,6 +174,26 @@ def generate_basic_report(dataframe: pd.DataFrame, source_path: str | Path) -> s
         "",
         "## Vendor Concentration",
         *_format_markdown_table(vendors),
+        "",
+        "## Likely Recurring Payments",
+        *(
+            _format_markdown_table(recurring_payments)
+            if not recurring_payments.empty
+            else ["No likely recurring payments detected."]
+        ),
+        "",
+        "## Large Transaction Candidates",
+        *(
+            _format_markdown_table(large_candidates)
+            if not large_candidates.empty
+            else ["No large transaction candidates detected."]
+        ),
+        "",
+        "## Revenue Concentration Notes",
+        *_format_notes(revenue_notes, "No revenue concentration notes."),
+        "",
+        "## Vendor Concentration Notes",
+        *_format_notes(vendor_notes, "No vendor concentration notes."),
         "",
     ]
     return "\n".join(lines)

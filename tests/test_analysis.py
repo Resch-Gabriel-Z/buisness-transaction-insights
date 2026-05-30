@@ -16,6 +16,12 @@ from transaction_insights.analysis import (
     vendor_concentration,
 )
 from transaction_insights.loader import load_transactions
+from transaction_insights.transaction_insights import (
+    large_transaction_candidates,
+    likely_recurring_payments,
+    revenue_concentration_notes,
+    vendor_concentration_notes,
+)
 
 
 @pytest.fixture
@@ -225,3 +231,53 @@ def test_vendor_concentration_groups_outflows_by_counterparty(dataframe) -> None
     assert vendors.iloc[0]["total_expenses"] == pytest.approx(35248.05)
     assert vendors.iloc[0]["share_of_expenses_percent"] == pytest.approx(49.758091713259525)
     assert vendors.iloc[0]["transaction_count"] == 49
+
+
+def test_likely_recurring_payments_detects_known_recurring_vendors(dataframe) -> None:
+    recurring = likely_recurring_payments(dataframe)
+
+    assert "Office Landlord" in recurring["counterparty"].tolist()
+    assert "Google Workspace" in recurring["counterparty"].tolist()
+    office_landlord = recurring.loc[recurring["counterparty"] == "Office Landlord"].iloc[0]
+    assert office_landlord["month_count"] == 8
+    assert office_landlord["average_amount"] == pytest.approx(1200.0)
+    assert office_landlord["first_month"] == "2025-01"
+    assert office_landlord["last_month"] == "2025-08"
+
+
+def test_large_transaction_candidates_returns_deterministic_review_rows(dataframe) -> None:
+    candidates = large_transaction_candidates(dataframe)
+
+    expected_columns = {
+        "transaction_id",
+        "date",
+        "direction",
+        "counterparty",
+        "category",
+        "business_line",
+        "amount",
+        "group_threshold",
+        "reason",
+    }
+    assert expected_columns.issubset(set(candidates.columns))
+    assert len(candidates) == 7
+    assert candidates.iloc[0]["counterparty"] == "Client F"
+    assert candidates.iloc[0]["amount"] == pytest.approx(5900.0)
+    assert "fraud" not in " ".join(candidates["reason"].str.lower().tolist())
+    assert "suspicious" not in " ".join(candidates["reason"].str.lower().tolist())
+
+
+def test_revenue_concentration_notes_return_descriptive_output(dataframe) -> None:
+    notes = revenue_concentration_notes(dataframe)
+
+    assert notes
+    assert "48.64%" in notes[0]
+    assert any("may be worth reviewing" in note.lower() for note in notes)
+
+
+def test_vendor_concentration_notes_return_descriptive_output(dataframe) -> None:
+    notes = vendor_concentration_notes(dataframe)
+
+    assert notes
+    assert "49.76%" in notes[0]
+    assert any("dependency worth reviewing" in note.lower() for note in notes)

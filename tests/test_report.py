@@ -26,6 +26,10 @@ def test_generate_basic_report_includes_expected_sections() -> None:
     assert "## Expense Breakdown" in report
     assert "## Revenue Sources" in report
     assert "## Vendor Concentration" in report
+    assert "## Likely Recurring Payments" in report
+    assert "## Large Transaction Candidates" in report
+    assert "## Revenue Concentration Notes" in report
+    assert "## Vendor Concentration Notes" in report
 
 
 def test_generate_basic_report_includes_row_count_and_totals() -> None:
@@ -58,6 +62,10 @@ def test_generate_basic_report_includes_row_count_and_totals() -> None:
     assert "| Uncategorized | 189.60 | 0.27% | 1 |" in report
     assert "| Stripe | 245,057.86 | 48.64% | 262 |" in report
     assert "| Local Supplier | 35,248.05 | 49.76% | 49 |" in report
+    assert "| Office Landlord | rent | operations | 8 | 8 | 1,200.00 | 1,200.00 | 1,200.00 | 0.00 | 2025-01 | 2025-08 |" in report
+    assert "| TXN-0327 | 2025-07-13 | inflow | Client F | revenue | advisory | 5,900.00 | 3,985.29 | Amount is high compared with other transactions in the same direction/category group. |" in report
+    assert "- Top counterparty `Stripe` represents 48.64% of total income." in report
+    assert "- Top vendor `Local Supplier` represents 49.76% of total expenses." in report
 
 
 def test_save_report_creates_output_directory(tmp_path: Path) -> None:

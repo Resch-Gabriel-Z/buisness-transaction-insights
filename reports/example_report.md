@@ -182,3 +182,37 @@
 | AWS | 1,855.00 | 2.62% | 8 |
 | City Insurance Co | 1,480.00 | 2.09% | 8 |
 | Google Workspace | 384.00 | 0.54% | 8 |
+
+## Likely Recurring Payments
+| counterparty | category | business_line | month_count | transaction_count | average_amount | min_amount | max_amount | amount_range | first_month | last_month |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Office Landlord | rent | operations | 8 | 8 | 1,200.00 | 1,200.00 | 1,200.00 | 0.00 | 2025-01 | 2025-08 |
+| Freelance Designer | contractors | seasonal_products | 8 | 19 | 653.74 | 369.60 | 1,036.80 | 667.20 | 2025-01 | 2025-08 |
+| Local Supplier | inventory | seasonal_products | 8 | 42 | 460.95 | 228.80 | 874.80 | 646.00 | 2025-01 | 2025-08 |
+| Meta Ads | marketing | seasonal_products | 8 | 32 | 307.83 | 158.40 | 563.76 | 405.36 | 2025-01 | 2025-08 |
+| AWS | cloud_infrastructure | core_services | 8 | 8 | 231.88 | 214.00 | 249.00 | 35.00 | 2025-01 | 2025-08 |
+| City Insurance Co | insurance | operations | 8 | 8 | 185.00 | 185.00 | 185.00 | 0.00 | 2025-01 | 2025-08 |
+| Google Workspace | software | operations | 8 | 8 | 48.00 | 48.00 | 48.00 | 0.00 | 2025-01 | 2025-08 |
+| Local Supplier | facilities | seasonal_products | 4 | 6 | 2,616.40 | 1,980.00 | 3,353.40 | 1,373.40 | 2025-04 | 2025-07 |
+
+## Large Transaction Candidates
+| transaction_id | date | direction | counterparty | category | business_line | amount | group_threshold | reason |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| TXN-0327 | 2025-07-13 | inflow | Client F | revenue | advisory | 5,900.00 | 3,985.29 | Amount is high compared with other transactions in the same direction/category group. |
+| TXN-0236 | 2025-06-13 | inflow | Client F | revenue | advisory | 5,600.00 | 3,985.29 | Amount is high compared with other transactions in the same direction/category group. |
+| TXN-0168 | 2025-05-13 | inflow | Client F | revenue | advisory | 5,400.00 | 3,985.29 | Amount is high compared with other transactions in the same direction/category group. |
+| TXN-0113 | 2025-04-12 | inflow | Client F | revenue | advisory | 5,200.00 | 3,985.29 | Amount is high compared with other transactions in the same direction/category group. |
+| TXN-0400 | 2025-07-26 | inflow | Client K | revenue | seasonal_products | 4,585.25 | 3,985.29 | Amount is high compared with other transactions in the same direction/category group. |
+| TXN-0169 | 2025-05-14 | inflow | Client G | revenue | advisory | 4,200.00 | 3,985.29 | Amount is high compared with other transactions in the same direction/category group. |
+| TXN-0394 | 2025-07-26 | inflow | Client K | revenue | seasonal_products | 4,075.78 | 3,985.29 | Amount is high compared with other transactions in the same direction/category group. |
+
+## Revenue Concentration Notes
+- Top counterparty `Stripe` represents 48.64% of total income.
+- Top 3 counterparties represent 59.73% of total income.
+- Income is concentrated in a single counterparty. This may be worth reviewing.
+
+## Vendor Concentration Notes
+- Top vendor `Local Supplier` represents 49.76% of total expenses.
+- Top 3 vendors represent 81.20% of total expenses.
+- Expenses are concentrated in one vendor. This may reflect normal supplier structure or a dependency worth reviewing.
+- Expenses are concentrated in a small number of vendors. This may reflect normal supplier structure or a dependency worth reviewing.
