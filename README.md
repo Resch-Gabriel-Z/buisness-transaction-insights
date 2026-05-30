@@ -22,16 +22,16 @@ The long-term goal is to show how readable Python code can convert transaction-l
 - Which transactions look unusual relative to normal behavior?
 - What data quality issues should be reviewed before deeper analysis?
 
-## Phase 2 Status
+## Phase 3 Status
 
-Phase 2 adds the first reusable business analytics layer:
+Phase 3 adds time-trend and business-line analytics:
 
 - a Python CLI loads a synthetic transaction CSV with `pandas`
-- a Markdown report includes a cashflow summary, monthly cashflow, expense breakdown, revenue sources, and vendor concentration
-- reusable analysis functions are available for testing and future phases
-- focused tests cover CSV loading, analysis outputs, and report generation
+- a Markdown report includes monthly trend analysis, month-over-month changes, business-line summaries, and simple seasonal pattern highlights
+- reusable analysis functions are available for cashflow, business-line, and time-series reporting
+- focused tests cover CSV loading, analysis outputs, seasonal peaks, and report generation
 
-Recurring payments are not implemented yet. Unusual transaction detection is not implemented yet. Data quality notes are not implemented yet. Trend and seasonality interpretation are planned for a later phase.
+Recurring payments are not implemented yet. Unusual transaction detection is not implemented yet. Data quality notes are not implemented yet. No formal accounting margin calculation is performed. Net contribution is a simple analytical approximation based on inflows and outflows tagged to each `business_line`.
 
 ## Installation
 
@@ -57,7 +57,7 @@ python -m transaction_insights \
   --output reports/example_report.md
 ```
 
-The command reads the CSV, computes Phase 2 cashflow summaries, builds a Markdown report, creates the output directory if needed, and writes the file to the path you provide.
+The command reads the CSV, computes Phase 3 cashflow and business-line trend summaries, builds a Markdown report, creates the output directory if needed, and writes the file to the path you provide.
 
 ## Running Tests
 
@@ -67,11 +67,13 @@ pytest
 
 ## Current Limitations
 
-- The report is still descriptive and does not yet interpret trends or seasonality
+- The report uses simple deterministic summaries rather than deeper statistical interpretation
 - The synthetic dataset is intentionally small and simplified
 - Recurring payment detection is not implemented yet
 - Unusual transaction detection is not implemented yet
 - Data quality notes are not implemented yet
+- No formal accounting margin calculation is performed
+- Net contribution is only an analytical approximation based on tagged business lines
 - No data validation framework exists beyond basic loading and test coverage
 - No HTML, JSON, API, database, or dashboard output is included
 
@@ -79,7 +81,6 @@ pytest
 
 Later phases are expected to add:
 
-- trend and seasonal pattern analysis
 - recurring payment detection
 - unusual transaction detection
 - data quality notes

@@ -9,7 +9,7 @@ def test_load_transactions_reads_csv() -> None:
     dataframe = load_transactions("examples/transactions.csv")
 
     assert not dataframe.empty
-    assert len(dataframe) >= 30
+    assert len(dataframe) >= 80
 
 
 def test_load_transactions_parses_date_column() -> None:
@@ -36,3 +36,13 @@ def test_load_transactions_includes_expected_columns() -> None:
     }
 
     assert expected_columns.issubset(set(dataframe.columns))
+
+
+def test_load_transactions_covers_january_through_august_2025() -> None:
+    dataframe = load_transactions("examples/transactions.csv")
+
+    months = dataframe["date"].dt.strftime("%Y-%m")
+
+    assert months.min() == "2025-01"
+    assert months.max() == "2025-08"
+    assert months.nunique() == 8

@@ -5,10 +5,14 @@ from pathlib import Path
 import pandas as pd
 
 from .analysis import (
+    business_line_summary,
     cashflow_summary,
     expense_breakdown,
+    month_over_month_cashflow,
     monthly_cashflow,
+    monthly_business_line_cashflow,
     revenue_sources,
+    seasonal_pattern_summary,
     vendor_concentration,
 )
 
@@ -44,6 +48,14 @@ def _format_markdown_table(dataframe: pd.DataFrame) -> list[str]:
     return [header, separator, *rows]
 
 
+def _format_summary_value(key: str, value: object) -> str:
+    if value is None:
+        return "None"
+    if isinstance(value, float) and ("income" in key or "cashflow" in key):
+        return _format_currency(value)
+    return str(value)
+
+
 def generate_basic_report(dataframe: pd.DataFrame, source_path: str | Path) -> str:
     """Generate a simple Markdown report from transaction data."""
     source = Path(source_path)
@@ -51,6 +63,10 @@ def generate_basic_report(dataframe: pd.DataFrame, source_path: str | Path) -> s
     column_names = ", ".join(dataframe.columns.tolist())
     summary = cashflow_summary(dataframe)
     monthly = monthly_cashflow(dataframe)
+    monthly_changes = month_over_month_cashflow(dataframe)
+    business_lines = business_line_summary(dataframe)
+    monthly_business_lines = monthly_business_line_cashflow(dataframe)
+    seasonal_summary = seasonal_pattern_summary(dataframe)
     expenses = expense_breakdown(dataframe)
     revenue = revenue_sources(dataframe)
     vendors = vendor_concentration(dataframe)
@@ -90,6 +106,21 @@ def generate_basic_report(dataframe: pd.DataFrame, source_path: str | Path) -> s
         "",
         "## Monthly Cashflow",
         *_format_markdown_table(monthly),
+        "",
+        "## Month-over-Month Changes",
+        *_format_markdown_table(monthly_changes),
+        "",
+        "## Business Line Summary",
+        *_format_markdown_table(business_lines),
+        "",
+        "## Monthly Business Line Cashflow",
+        *_format_markdown_table(monthly_business_lines),
+        "",
+        "## Seasonal Pattern Summary",
+        *[
+            f"- {key.replace('_', ' ').capitalize()}: {_format_summary_value(key, value)}"
+            for key, value in seasonal_summary.items()
+        ],
         "",
         "## Expense Breakdown",
         *_format_markdown_table(expenses),

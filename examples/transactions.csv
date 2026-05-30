@@ -39,3 +39,43 @@ TXN-036,2025-04-13,Main Checking,Brand campaign,Meta Ads,640.00,USD,outflow,mark
 TXN-037,2025-04-17,Main Checking,Enterprise workshop,Client F,6800.00,USD,inflow,revenue,bank_transfer,advisory
 TXN-038,2025-04-22,Main Checking,Tax planning session,Client C,2100.00,USD,inflow,revenue,bank_transfer,advisory
 TXN-039,2025-04-29,Main Checking,Warehouse deposit,Local Supplier,12000.00,USD,outflow,facilities,bank_transfer,seasonal_products
+TXN-040,2025-05-01,Main Checking,May website retainer,Client A,3200.00,USD,inflow,revenue,bank_transfer,core_services
+TXN-041,2025-05-03,Main Checking,Memorial promo sales,Stripe,3600.00,USD,inflow,revenue,card_payout,seasonal_products
+TXN-042,2025-05-05,Main Checking,Office rent May,Office Landlord,1200.00,USD,outflow,rent,bank_transfer,operations
+TXN-043,2025-05-06,Main Checking,Workspace subscription,Google Workspace,48.00,USD,outflow,software,card,operations
+TXN-044,2025-05-07,Main Checking,Cloud hosting,AWS,235.25,USD,outflow,cloud_infrastructure,card,core_services
+TXN-045,2025-05-09,Main Checking,Packaging materials,Local Supplier,520.00,USD,outflow,inventory,bank_transfer,seasonal_products
+TXN-046,2025-05-10,Main Checking,Spring campaign,Meta Ads,560.00,USD,outflow,marketing,card,seasonal_products
+TXN-047,2025-05-14,Main Checking,Financial planning sprint,Client G,4200.00,USD,inflow,revenue,bank_transfer,advisory
+TXN-048,2025-05-18,Main Checking,Display setup support,Freelance Designer,680.00,USD,outflow,contractors,bank_transfer,seasonal_products
+TXN-049,2025-05-24,Main Checking,Q2 cleanup advisory,Client B,2100.00,USD,inflow,revenue,bank_transfer,advisory
+TXN-050,2025-06-01,Main Checking,June website retainer,Client A,3200.00,USD,inflow,revenue,bank_transfer,core_services
+TXN-051,2025-06-03,Main Checking,Summer collection sales,Stripe,6200.00,USD,inflow,revenue,card_payout,seasonal_products
+TXN-052,2025-06-04,Main Checking,Office rent June,Office Landlord,1200.00,USD,outflow,rent,bank_transfer,operations
+TXN-053,2025-06-05,Main Checking,Workspace subscription,Google Workspace,48.00,USD,outflow,software,card,operations
+TXN-054,2025-06-06,Main Checking,Cloud hosting,AWS,242.10,USD,outflow,cloud_infrastructure,card,core_services
+TXN-055,2025-06-08,Main Checking,Packaging materials,Local Supplier,1050.00,USD,outflow,inventory,bank_transfer,seasonal_products
+TXN-056,2025-06-09,Main Checking,Summer campaign,Meta Ads,1100.00,USD,outflow,marketing,card,seasonal_products
+TXN-057,2025-06-13,Main Checking,Wholesale summer order,Client D,5300.00,USD,inflow,revenue,bank_transfer,seasonal_products
+TXN-058,2025-06-16,Main Checking,Launch design support,Freelance Designer,900.00,USD,outflow,contractors,bank_transfer,seasonal_products
+TXN-059,2025-06-27,Main Checking,Cold storage rental,Local Supplier,2800.00,USD,outflow,facilities,bank_transfer,seasonal_products
+TXN-060,2025-07-01,Main Checking,July website retainer,Client A,3200.00,USD,inflow,revenue,bank_transfer,core_services
+TXN-061,2025-07-03,Main Checking,Peak summer sales,Stripe,7100.00,USD,inflow,revenue,card_payout,seasonal_products
+TXN-062,2025-07-04,Main Checking,Office rent July,Office Landlord,1200.00,USD,outflow,rent,bank_transfer,operations
+TXN-063,2025-07-05,Main Checking,Workspace subscription,Google Workspace,48.00,USD,outflow,software,card,operations
+TXN-064,2025-07-06,Main Checking,Cloud hosting,AWS,248.75,USD,outflow,cloud_infrastructure,card,core_services
+TXN-065,2025-07-08,Main Checking,Packaging materials,Local Supplier,1320.00,USD,outflow,inventory,bank_transfer,seasonal_products
+TXN-066,2025-07-10,Main Checking,Peak season ads,Meta Ads,1250.00,USD,outflow,marketing,card,seasonal_products
+TXN-067,2025-07-14,Main Checking,Wholesale summer restock,Client D,5900.00,USD,inflow,revenue,bank_transfer,seasonal_products
+TXN-068,2025-07-18,Main Checking,Event staffing,Freelance Designer,950.00,USD,outflow,contractors,bank_transfer,seasonal_products
+TXN-069,2025-07-25,Main Checking,Pop-up booth rental,Local Supplier,3100.00,USD,outflow,facilities,bank_transfer,seasonal_products
+TXN-070,2025-08-01,Main Checking,August website retainer,Client A,3200.00,USD,inflow,revenue,bank_transfer,core_services
+TXN-071,2025-08-03,Main Checking,Late summer sales,Stripe,4800.00,USD,inflow,revenue,card_payout,seasonal_products
+TXN-072,2025-08-04,Main Checking,Office rent August,Office Landlord,1200.00,USD,outflow,rent,bank_transfer,operations
+TXN-073,2025-08-05,Main Checking,Workspace subscription,Google Workspace,48.00,USD,outflow,software,card,operations
+TXN-074,2025-08-06,Main Checking,Cloud hosting,AWS,244.60,USD,outflow,cloud_infrastructure,card,core_services
+TXN-075,2025-08-08,Main Checking,Packaging materials,Local Supplier,410.00,USD,outflow,inventory,bank_transfer,seasonal_products
+TXN-076,2025-08-10,Main Checking,Back-to-school ads,Meta Ads,280.00,USD,outflow,marketing,card,seasonal_products
+TXN-077,2025-08-16,Main Checking,Quarterly tax review,Client C,2600.00,USD,inflow,revenue,bank_transfer,advisory
+TXN-078,2025-08-22,Main Checking,Vendor sampling kit,Local Supplier,350.00,USD,outflow,inventory,bank_transfer,seasonal_products
+TXN-079,2025-08-27,Main Checking,Operations planning session,Client B,2200.00,USD,inflow,revenue,bank_transfer,advisory
