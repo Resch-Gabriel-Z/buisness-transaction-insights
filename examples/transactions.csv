@@ -1,0 +1,41 @@
+transaction_id,date,account,description,counterparty,amount,currency,direction,category,payment_method,business_line
+TXN-001,2025-01-03,Main Checking,January website retainer,Client A,3200.00,USD,inflow,revenue,bank_transfer,core_services
+TXN-002,2025-01-04,Main Checking,Online store payout,Stripe,1480.50,USD,inflow,revenue,card_payout,seasonal_products
+TXN-003,2025-01-05,Main Checking,Office rent January,Office Landlord,1200.00,USD,outflow,rent,bank_transfer,operations
+TXN-004,2025-01-06,Main Checking,Workspace subscription,Google Workspace,48.00,USD,outflow,software,card,operations
+TXN-005,2025-01-07,Main Checking,Cloud hosting,AWS,210.35,USD,outflow,cloud_infrastructure,card,core_services
+TXN-006,2025-01-10,Main Checking,Packaging materials,Local Supplier,325.20,USD,outflow,inventory,bank_transfer,seasonal_products
+TXN-007,2025-01-12,Main Checking,Paid social campaign,Meta Ads,450.00,USD,outflow,marketing,card,seasonal_products
+TXN-008,2025-01-15,Main Checking,Product design support,Freelance Designer,680.00,USD,outflow,contractors,bank_transfer,seasonal_products
+TXN-009,2025-01-18,Main Checking,Consulting milestone,Client B,2600.00,USD,inflow,revenue,bank_transfer,core_services
+TXN-010,2025-01-22,Main Checking,Bookkeeping cleanup,Client C,1850.00,USD,inflow,revenue,bank_transfer,advisory
+TXN-011,2025-02-01,Main Checking,February website retainer,Client A,3200.00,USD,inflow,revenue,bank_transfer,core_services
+TXN-012,2025-02-02,Main Checking,Office rent February,Office Landlord,1200.00,USD,outflow,rent,bank_transfer,operations
+TXN-013,2025-02-03,Main Checking,Workspace subscription,Google Workspace,48.00,USD,outflow,software,card,operations
+TXN-014,2025-02-04,Main Checking,Cloud hosting,AWS,218.40,USD,outflow,cloud_infrastructure,card,core_services
+TXN-015,2025-02-06,Main Checking,Valentine bundle sales,Stripe,2640.75,USD,inflow,revenue,card_payout,seasonal_products
+TXN-016,2025-02-07,Main Checking,Packaging materials,Local Supplier,412.10,USD,outflow,inventory,bank_transfer,seasonal_products
+TXN-017,2025-02-09,Main Checking,Paid social campaign,Meta Ads,525.00,USD,outflow,marketing,card,seasonal_products
+TXN-018,2025-02-14,Main Checking,Wholesale order,Client D,4100.00,USD,inflow,revenue,bank_transfer,seasonal_products
+TXN-019,2025-02-20,Main Checking,Sales tax filing support,Client B,1950.00,USD,inflow,revenue,bank_transfer,advisory
+TXN-020,2025-02-25,Main Checking,Studio supplies restock,Local Supplier,189.60,USD,outflow,,card,operations
+TXN-021,2025-03-01,Main Checking,March website retainer,Client A,3200.00,USD,inflow,revenue,bank_transfer,core_services
+TXN-022,2025-03-02,Main Checking,Office rent March,Office Landlord,1200.00,USD,outflow,rent,bank_transfer,operations
+TXN-023,2025-03-03,Main Checking,Workspace subscription,Google Workspace,48.00,USD,outflow,software,card,operations
+TXN-024,2025-03-04,Main Checking,Cloud hosting,AWS,224.95,USD,outflow,cloud_infrastructure,card,core_services
+TXN-025,2025-03-05,Main Checking,Search ads test,Meta Ads,380.00,USD,outflow,marketing,card,core_services
+TXN-026,2025-03-11,Main Checking,Quarterly analytics project,Client E,5400.00,USD,inflow,revenue,bank_transfer,advisory
+TXN-027,2025-03-15,Main Checking,Spring promo sales,Stripe,1735.20,USD,inflow,revenue,card_payout,seasonal_products
+TXN-028,2025-03-21,Main Checking,Temporary fulfillment help,Freelance Designer,720.00,USD,outflow,contractors,bank_transfer,seasonal_products
+TXN-029,2025-03-25,Main Checking,Equipment replacement,Local Supplier,3850.00,USD,outflow,equipment,bank_transfer,operations
+TXN-029,2025-03-25,Main Checking,Equipment replacement duplicate,Local Supplier,3850.00,USD,outflow,equipment,bank_transfer,operations
+TXN-030,2025-04-01,Main Checking,April website retainer,Client A,3200.00,USD,inflow,revenue,bank_transfer,core_services
+TXN-031,2025-04-02,Main Checking,Office rent April,Office Landlord,1200.00,USD,outflow,rent,bank_transfer,operations
+TXN-032,2025-04-03,Main Checking,Workspace subscription,Google Workspace,48.00,USD,outflow,software,card,operations
+TXN-033,2025-04-04,Main Checking,Cloud hosting,AWS,230.10,USD,outflow,cloud_infrastructure,card,core_services
+TXN-034,2025-04-08,Main Checking,Summer preorders,Stripe,2985.40,USD,inflow,revenue,card_payout,seasonal_products
+TXN-035,2025-04-10,Main Checking,Packaging materials,Local Supplier,468.35,USD,outflow,inventory,bank_transfer,seasonal_products
+TXN-036,2025-04-13,Main Checking,Brand campaign,Meta Ads,640.00,USD,outflow,marketing,card,seasonal_products
+TXN-037,2025-04-17,Main Checking,Enterprise workshop,Client F,6800.00,USD,inflow,revenue,bank_transfer,advisory
+TXN-038,2025-04-22,Main Checking,Tax planning session,Client C,2100.00,USD,inflow,revenue,bank_transfer,advisory
+TXN-039,2025-04-29,Main Checking,Warehouse deposit,Local Supplier,12000.00,USD,outflow,facilities,bank_transfer,seasonal_products
