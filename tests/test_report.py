@@ -13,6 +13,7 @@ def test_generate_basic_report_includes_expected_sections() -> None:
     assert "## Overview" in report
     assert "## Columns" in report
     assert "## Date Range" in report
+    assert "## Data Quality Notes" in report
     assert "## Cashflow Summary" in report
     assert "## Monthly Cashflow" in report
     assert "## Month-over-Month Changes" in report
@@ -44,6 +45,9 @@ def test_generate_basic_report_includes_row_count_and_totals() -> None:
     assert "- Transaction count: 492" in report
     assert "- Income transaction count: 360" in report
     assert "- Expense transaction count: 132" in report
+    assert "| severity | check | affected_rows | message |" in report
+    assert "| medium | duplicate_transaction_id | 2 | Duplicate transaction IDs may inflate totals or distort transaction counts and may be worth reviewing. |" in report
+    assert "| medium | missing_category | 1 | Missing or blank `category` values may affect category breakdowns and large-transaction grouping. |" in report
     assert "| month | income | expenses | net_cashflow | transaction_count |" in report
     assert "| month | income | expenses | net_cashflow | income_change | expenses_change | net_cashflow_change |" in report
     assert "| 2025-07 | 131,645.18 | 20,827.16 | 110,818.02 | 33,512.75 | 3,717.16 | 29,795.59 |" in report

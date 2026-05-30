@@ -12,6 +12,12 @@
 - Earliest date: 2025-01-01
 - Latest date: 2025-08-27
 
+## Data Quality Notes
+| severity | check | affected_rows | message |
+| --- | --- | --- | --- |
+| medium | duplicate_transaction_id | 2 | Duplicate transaction IDs may inflate totals or distort transaction counts and may be worth reviewing. |
+| medium | missing_category | 1 | Missing or blank `category` values may affect category breakdowns and large-transaction grouping. |
+
 ## Cashflow Summary
 - Total income: 503,814.49
 - Total expenses: 70,838.83

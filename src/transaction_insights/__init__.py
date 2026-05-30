@@ -15,6 +15,7 @@ from .analysis import (
     seasonal_segment_summary,
     vendor_concentration,
 )
+from .data_quality import data_quality_notes
 from .loader import load_transactions
 from .report import generate_basic_report, save_report
 from .synthetic_data import generate_synthetic_transactions
@@ -28,6 +29,7 @@ from .transaction_insights import (
 __all__ = [
     "cashflow_summary",
     "business_line_summary",
+    "data_quality_notes",
     "early_seasonal_demand_summary",
     "expense_breakdown",
     "generate_basic_report",

@@ -19,6 +19,7 @@ from .analysis import (
     seasonal_segment_summary,
     vendor_concentration,
 )
+from .data_quality import data_quality_notes
 from .transaction_insights import (
     large_transaction_candidates,
     likely_recurring_payments,
@@ -83,6 +84,7 @@ def generate_basic_report(dataframe: pd.DataFrame, source_path: str | Path) -> s
     row_count, column_count = dataframe.shape
     column_names = ", ".join(dataframe.columns.tolist())
     summary = cashflow_summary(dataframe)
+    quality_notes = pd.DataFrame(data_quality_notes(dataframe))
     monthly = monthly_cashflow(dataframe)
     monthly_changes = month_over_month_cashflow(dataframe)
     business_lines = business_line_summary(dataframe)
@@ -122,6 +124,13 @@ def generate_basic_report(dataframe: pd.DataFrame, source_path: str | Path) -> s
         "## Date Range",
         f"- Earliest date: {earliest_date_text}",
         f"- Latest date: {latest_date_text}",
+        "",
+        "## Data Quality Notes",
+        *(
+            _format_markdown_table(quality_notes[["severity", "check", "affected_rows", "message"]])
+            if not quality_notes.empty
+            else ["No data quality notes detected."]
+        ),
         "",
         "## Cashflow Summary",
         f"- Total income: {_format_currency(summary['total_income'])}",
