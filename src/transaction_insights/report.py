@@ -4,12 +4,56 @@ from pathlib import Path
 
 import pandas as pd
 
+from .analysis import (
+    cashflow_summary,
+    expense_breakdown,
+    monthly_cashflow,
+    revenue_sources,
+    vendor_concentration,
+)
+
+
+def _format_currency(value: float) -> str:
+    return f"{value:,.2f}"
+
+
+def _format_percent(value: float) -> str:
+    return f"{value:.2f}%"
+
+
+def _format_markdown_table(dataframe: pd.DataFrame) -> list[str]:
+    if dataframe.empty:
+        return ["No data available."]
+
+    display = dataframe.copy()
+    for column in display.columns:
+        if pd.api.types.is_float_dtype(display[column]):
+            if "percent" in column:
+                display[column] = display[column].map(_format_percent)
+            else:
+                display[column] = display[column].map(_format_currency)
+        else:
+            display[column] = display[column].astype(str)
+
+    header = "| " + " | ".join(display.columns) + " |"
+    separator = "| " + " | ".join(["---"] * len(display.columns)) + " |"
+    rows = [
+        "| " + " | ".join(row) + " |"
+        for row in display.itertuples(index=False, name=None)
+    ]
+    return [header, separator, *rows]
+
 
 def generate_basic_report(dataframe: pd.DataFrame, source_path: str | Path) -> str:
     """Generate a simple Markdown report from transaction data."""
     source = Path(source_path)
     row_count, column_count = dataframe.shape
     column_names = ", ".join(dataframe.columns.tolist())
+    summary = cashflow_summary(dataframe)
+    monthly = monthly_cashflow(dataframe)
+    expenses = expense_breakdown(dataframe)
+    revenue = revenue_sources(dataframe)
+    vendors = vendor_concentration(dataframe)
 
     if "date" in dataframe.columns and not dataframe.empty:
         earliest_date = dataframe["date"].min()
@@ -19,37 +63,45 @@ def generate_basic_report(dataframe: pd.DataFrame, source_path: str | Path) -> s
     else:
         earliest_date_text = "N/A"
         latest_date_text = "N/A"
-
-    amounts = dataframe["amount"] if "amount" in dataframe.columns else pd.Series(dtype=float)
-    directions = dataframe["direction"].astype(str).str.lower() if "direction" in dataframe.columns else pd.Series(dtype=str)
-
-    total_income = amounts[directions.eq("inflow")].sum()
-    total_expenses = amounts[directions.eq("outflow")].sum()
-    net_cashflow = total_income - total_expenses
-
-    return "\n".join(
-        [
-            "# Business Transaction Insight Report",
-            "",
-            "## Overview",
-            f"- Dataset filename: `{source.name}`",
-            f"- Number of rows: {row_count}",
-            f"- Number of columns: {column_count}",
-            "",
-            "## Columns",
-            f"- Column names: {column_names}",
-            "",
-            "## Date Range",
-            f"- Earliest date: {earliest_date_text}",
-            f"- Latest date: {latest_date_text}",
-            "",
-            "## Basic Totals",
-            f"- Total income: {total_income:,.2f}",
-            f"- Total expenses: {total_expenses:,.2f}",
-            f"- Net cashflow: {net_cashflow:,.2f}",
-            "",
-        ]
-    )
+    lines = [
+        "# Business Transaction Insight Report",
+        "",
+        "## Overview",
+        f"- Dataset filename: `{source.name}`",
+        f"- Number of rows: {row_count}",
+        f"- Number of columns: {column_count}",
+        "",
+        "## Columns",
+        f"- Column names: {column_names}",
+        "",
+        "## Date Range",
+        f"- Earliest date: {earliest_date_text}",
+        f"- Latest date: {latest_date_text}",
+        "",
+        "## Cashflow Summary",
+        f"- Total income: {_format_currency(summary['total_income'])}",
+        f"- Total expenses: {_format_currency(summary['total_expenses'])}",
+        f"- Net cashflow: {_format_currency(summary['net_cashflow'])}",
+        f"- Transaction count: {summary['transaction_count']}",
+        f"- Income transaction count: {summary['income_transaction_count']}",
+        f"- Expense transaction count: {summary['expense_transaction_count']}",
+        f"- Average income transaction: {_format_currency(summary['average_income_transaction'])}",
+        f"- Average expense transaction: {_format_currency(summary['average_expense_transaction'])}",
+        "",
+        "## Monthly Cashflow",
+        *_format_markdown_table(monthly),
+        "",
+        "## Expense Breakdown",
+        *_format_markdown_table(expenses),
+        "",
+        "## Revenue Sources",
+        *_format_markdown_table(revenue),
+        "",
+        "## Vendor Concentration",
+        *_format_markdown_table(vendors),
+        "",
+    ]
+    return "\n".join(lines)
 
 
 def save_report(report: str, output_path: str | Path) -> Path:

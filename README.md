@@ -22,15 +22,16 @@ The long-term goal is to show how readable Python code can convert transaction-l
 - Which transactions look unusual relative to normal behavior?
 - What data quality issues should be reviewed before deeper analysis?
 
-## Phase 1 Status
+## Phase 2 Status
 
-Phase 1 is the minimal working version:
+Phase 2 adds the first reusable business analytics layer:
 
 - a Python CLI loads a synthetic transaction CSV with `pandas`
-- a Markdown report is generated with basic dataset and cashflow summary information
-- focused tests cover CSV loading and report output
+- a Markdown report includes a cashflow summary, monthly cashflow, expense breakdown, revenue sources, and vendor concentration
+- reusable analysis functions are available for testing and future phases
+- focused tests cover CSV loading, analysis outputs, and report generation
 
-This phase does not yet include advanced analytics, visualizations, recommendations, or anomaly logic.
+Recurring payments are not implemented yet. Unusual transaction detection is not implemented yet. Data quality notes are not implemented yet. Trend and seasonality interpretation are planned for a later phase.
 
 ## Installation
 
@@ -56,7 +57,7 @@ python -m transaction_insights \
   --output reports/example_report.md
 ```
 
-The command reads the CSV, builds a simple Markdown report, creates the output directory if needed, and writes the file to the path you provide.
+The command reads the CSV, computes Phase 2 cashflow summaries, builds a Markdown report, creates the output directory if needed, and writes the file to the path you provide.
 
 ## Running Tests
 
@@ -66,9 +67,11 @@ pytest
 
 ## Current Limitations
 
-- Phase 1 only reports basic metadata and total inflow/outflow values
+- The report is still descriptive and does not yet interpret trends or seasonality
 - The synthetic dataset is intentionally small and simplified
-- No monthly rollups, category summaries, or trend analysis are included yet
+- Recurring payment detection is not implemented yet
+- Unusual transaction detection is not implemented yet
+- Data quality notes are not implemented yet
 - No data validation framework exists beyond basic loading and test coverage
 - No HTML, JSON, API, database, or dashboard output is included
 
@@ -76,10 +79,7 @@ pytest
 
 Later phases are expected to add:
 
-- monthly cashflow analytics
 - trend and seasonal pattern analysis
-- expense breakdown
-- revenue source analysis
 - recurring payment detection
 - unusual transaction detection
 - data quality notes
