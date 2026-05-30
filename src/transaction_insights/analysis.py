@@ -19,6 +19,20 @@ def _normalized_category(dataframe: pd.DataFrame) -> pd.Series:
     return category.mask(category.eq(""), "Uncategorized")
 
 
+def _normalized_text_column(
+    dataframe: pd.DataFrame, column: str, fallback: str = "Unknown"
+) -> pd.Series:
+    if column not in dataframe.columns:
+        return pd.Series(fallback, index=dataframe.index, dtype="string")
+
+    values = dataframe[column].fillna("").astype(str).str.strip()
+    return values.mask(values.eq(""), fallback)
+
+
+def _seasonal_products_frame(dataframe: pd.DataFrame) -> pd.DataFrame:
+    return dataframe.loc[dataframe["business_line"].eq("seasonal_products")].copy()
+
+
 def cashflow_summary(dataframe: pd.DataFrame) -> dict[str, Any]:
     """Return core income and expense totals based on direction and positive amounts."""
     directions = _normalized_direction(dataframe)
@@ -256,6 +270,236 @@ def seasonal_pattern_summary(dataframe: pd.DataFrame) -> dict[str, str | float |
         ),
         "seasonal_products_peak_month": seasonal_peak_month,
         "seasonal_products_peak_income": seasonal_peak_income,
+    }
+
+
+def seasonal_demand_by_month(dataframe: pd.DataFrame) -> pd.DataFrame:
+    """Return monthly seasonal product income, expenses, units, and counts."""
+    seasonal = _seasonal_products_frame(dataframe)
+    if seasonal.empty:
+        return pd.DataFrame(
+            columns=[
+                "month",
+                "income",
+                "expenses",
+                "net_contribution",
+                "transaction_count",
+                "income_transaction_count",
+                "units_sold",
+            ]
+        )
+
+    directions = _normalized_direction(seasonal)
+    working = seasonal.assign(
+        month=pd.to_datetime(seasonal["date"]).dt.strftime("%Y-%m"),
+        income_amount=seasonal["amount"].where(directions.eq("inflow"), 0.0),
+        expense_amount=seasonal["amount"].where(directions.eq("outflow"), 0.0),
+        income_transaction=directions.eq("inflow").astype(int),
+        units_amount=seasonal["units"].fillna(0).where(directions.eq("inflow"), 0),
+    )
+    monthly = (
+        working.groupby("month", as_index=False)
+        .agg(
+            income=("income_amount", "sum"),
+            expenses=("expense_amount", "sum"),
+            transaction_count=("month", "size"),
+            income_transaction_count=("income_transaction", "sum"),
+            units_sold=("units_amount", "sum"),
+        )
+        .sort_values("month", ascending=True, kind="mergesort", ignore_index=True)
+    )
+    monthly["net_contribution"] = monthly["income"] - monthly["expenses"]
+    return monthly[
+        [
+            "month",
+            "income",
+            "expenses",
+            "net_contribution",
+            "transaction_count",
+            "income_transaction_count",
+            "units_sold",
+        ]
+    ]
+
+
+def seasonal_segment_summary(dataframe: pd.DataFrame) -> pd.DataFrame:
+    """Return seasonal inflow income and units grouped by customer segment."""
+    seasonal = _seasonal_products_frame(dataframe)
+    directions = _normalized_direction(seasonal)
+    inflows = seasonal.loc[directions.eq("inflow")].copy()
+
+    if inflows.empty:
+        return pd.DataFrame(
+            columns=[
+                "customer_segment",
+                "income",
+                "transaction_count",
+                "units_sold",
+                "share_of_seasonal_income_percent",
+            ]
+        )
+
+    inflows["customer_segment"] = _normalized_text_column(inflows, "customer_segment")
+    inflows["units"] = inflows["units"].fillna(0)
+    total_income = float(inflows["amount"].sum())
+    summary = (
+        inflows.groupby("customer_segment", as_index=False)
+        .agg(
+            income=("amount", "sum"),
+            transaction_count=("amount", "size"),
+            units_sold=("units", "sum"),
+        )
+        .sort_values("income", ascending=False, kind="mergesort", ignore_index=True)
+    )
+    summary["share_of_seasonal_income_percent"] = summary["income"] / total_income * 100
+    return summary[
+        [
+            "customer_segment",
+            "income",
+            "transaction_count",
+            "units_sold",
+            "share_of_seasonal_income_percent",
+        ]
+    ]
+
+
+def seasonal_product_summary(dataframe: pd.DataFrame) -> pd.DataFrame:
+    """Return seasonal inflow income and units grouped by product or service."""
+    seasonal = _seasonal_products_frame(dataframe)
+    directions = _normalized_direction(seasonal)
+    inflows = seasonal.loc[directions.eq("inflow")].copy()
+
+    if inflows.empty:
+        return pd.DataFrame(
+            columns=[
+                "product_or_service",
+                "income",
+                "transaction_count",
+                "units_sold",
+                "share_of_seasonal_income_percent",
+            ]
+        )
+
+    inflows["product_or_service"] = _normalized_text_column(inflows, "product_or_service")
+    inflows["units"] = inflows["units"].fillna(0)
+    total_income = float(inflows["amount"].sum())
+    summary = (
+        inflows.groupby("product_or_service", as_index=False)
+        .agg(
+            income=("amount", "sum"),
+            transaction_count=("amount", "size"),
+            units_sold=("units", "sum"),
+        )
+        .sort_values("income", ascending=False, kind="mergesort", ignore_index=True)
+    )
+    summary["share_of_seasonal_income_percent"] = summary["income"] / total_income * 100
+    return summary[
+        [
+            "product_or_service",
+            "income",
+            "transaction_count",
+            "units_sold",
+            "share_of_seasonal_income_percent",
+        ]
+    ]
+
+
+def early_seasonal_demand_summary(dataframe: pd.DataFrame) -> dict[str, str | float | int | None]:
+    """Return deterministic pre-peak seasonal demand signal metrics."""
+    monthly = seasonal_demand_by_month(dataframe)
+    if monthly.empty:
+        return {
+            "seasonal_peak_month": None,
+            "seasonal_peak_income": 0.0,
+            "pre_peak_income": 0.0,
+            "pre_peak_transaction_count": 0,
+            "pre_peak_units_sold": 0.0,
+            "pre_peak_income_share_of_total_seasonal_income_percent": 0.0,
+            "pre_peak_income_share_of_peak_income_percent": 0.0,
+            "top_pre_peak_customer_segment": None,
+            "top_pre_peak_product_or_service": None,
+            "best_non_peak_net_contribution_month": None,
+            "best_non_peak_net_contribution": 0.0,
+            "early_demand_signal": "none",
+        }
+
+    peak_row = monthly.sort_values(["income", "month"], ascending=[False, True], kind="mergesort").iloc[0]
+    peak_month = peak_row["month"]
+    peak_income = float(peak_row["income"])
+    total_seasonal_income = float(monthly["income"].sum())
+
+    pre_peak_months = monthly.loc[monthly["month"] < peak_month, "month"]
+    seasonal = _seasonal_products_frame(dataframe)
+    directions = _normalized_direction(seasonal)
+    inflows = seasonal.loc[directions.eq("inflow")].copy()
+    inflows["month"] = pd.to_datetime(inflows["date"]).dt.strftime("%Y-%m")
+    pre_peak_inflows = inflows.loc[inflows["month"] < peak_month].copy()
+    pre_peak_income = float(pre_peak_inflows["amount"].sum())
+    pre_peak_transaction_count = int(len(pre_peak_inflows))
+    pre_peak_units_sold = float(pre_peak_inflows["units"].fillna(0).sum())
+    pre_peak_income_share_total = (
+        pre_peak_income / total_seasonal_income * 100 if total_seasonal_income else 0.0
+    )
+    pre_peak_income_share_peak = pre_peak_income / peak_income * 100 if peak_income else 0.0
+
+    if pre_peak_income_share_peak >= 50:
+        signal = "strong"
+    elif pre_peak_income_share_peak >= 25:
+        signal = "moderate"
+    elif pre_peak_income_share_peak > 0:
+        signal = "weak"
+    else:
+        signal = "none"
+
+    if pre_peak_inflows.empty:
+        top_segment = None
+        top_product = None
+    else:
+        pre_peak_inflows["customer_segment"] = _normalized_text_column(
+            pre_peak_inflows, "customer_segment"
+        )
+        pre_peak_inflows["product_or_service"] = _normalized_text_column(
+            pre_peak_inflows, "product_or_service"
+        )
+        top_segment = (
+            pre_peak_inflows.groupby("customer_segment", as_index=False)
+            .agg(income=("amount", "sum"))
+            .sort_values(["income", "customer_segment"], ascending=[False, True], kind="mergesort")
+            .iloc[0]["customer_segment"]
+        )
+        top_product = (
+            pre_peak_inflows.groupby("product_or_service", as_index=False)
+            .agg(income=("amount", "sum"))
+            .sort_values(
+                ["income", "product_or_service"], ascending=[False, True], kind="mergesort"
+            )
+            .iloc[0]["product_or_service"]
+        )
+
+    non_peak = monthly.loc[monthly["month"] != peak_month].copy()
+    if non_peak.empty:
+        best_non_peak_month = None
+        best_non_peak_contribution = 0.0
+    else:
+        best_non_peak = non_peak.sort_values(
+            ["net_contribution", "month"], ascending=[False, True], kind="mergesort"
+        ).iloc[0]
+        best_non_peak_month = best_non_peak["month"]
+        best_non_peak_contribution = float(best_non_peak["net_contribution"])
+
+    return {
+        "seasonal_peak_month": peak_month,
+        "seasonal_peak_income": peak_income,
+        "pre_peak_income": pre_peak_income,
+        "pre_peak_transaction_count": pre_peak_transaction_count,
+        "pre_peak_units_sold": pre_peak_units_sold,
+        "pre_peak_income_share_of_total_seasonal_income_percent": pre_peak_income_share_total,
+        "pre_peak_income_share_of_peak_income_percent": pre_peak_income_share_peak,
+        "top_pre_peak_customer_segment": top_segment,
+        "top_pre_peak_product_or_service": top_product,
+        "best_non_peak_net_contribution_month": best_non_peak_month,
+        "best_non_peak_net_contribution": best_non_peak_contribution,
+        "early_demand_signal": signal,
     }
 
 

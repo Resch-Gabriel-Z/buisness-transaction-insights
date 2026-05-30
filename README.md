@@ -22,17 +22,18 @@ The long-term goal is to show how readable Python code can convert transaction-l
 - Which transactions look unusual relative to normal behavior?
 - What data quality issues should be reviewed before deeper analysis?
 
-## Phase 3 Status
+## Phase 3.2 Status
 
-Phase 3 adds time-trend and business-line analytics:
+Phase 3.2 adds time-trend, business-line, and early seasonal demand signal analytics:
 
 - a Python CLI loads a synthetic transaction CSV with `pandas`
 - a Markdown report includes monthly trend analysis, month-over-month changes, business-line summaries, and simple seasonal pattern highlights
+- the report now includes early seasonal demand signals, seasonal customer segment summaries, seasonal product mix, and the best non-peak seasonal contribution month
 - reusable analysis functions are available for cashflow, business-line, and time-series reporting
 - the example dataset is generated from a deterministic scenario-based synthetic data generator
 - focused tests cover CSV loading, analysis outputs, seasonal peaks, and report generation
 
-Recurring payments are not implemented yet. Unusual transaction detection is not implemented yet. Data quality notes are not implemented yet. No formal accounting margin calculation is performed. Net contribution is a simple analytical approximation based on inflows and outflows tagged to each `business_line`.
+Recurring payments are not implemented yet. Unusual transaction detection is not implemented yet. Data quality notes are not implemented yet. No formal accounting margin calculation is performed. Net contribution is a simple analytical approximation based on inflows and outflows tagged to each `business_line`. Early seasonal demand uses deterministic signal detection, not statistical significance testing.
 
 ## Installation
 
@@ -78,7 +79,7 @@ python -m transaction_insights \
   --output reports/example_report.md
 ```
 
-The command reads the CSV, computes Phase 3 cashflow and business-line trend summaries, builds a Markdown report, creates the output directory if needed, and writes the file to the path you provide.
+The command reads the CSV, computes Phase 3.2 cashflow, business-line, and early seasonal demand summaries, builds a Markdown report, creates the output directory if needed, and writes the file to the path you provide.
 
 ## Running Tests
 
@@ -90,6 +91,7 @@ pytest
 
 - The report uses simple deterministic summaries rather than deeper statistical interpretation
 - The synthetic dataset is intentionally small, simplified, and generated for controlled analysis scenarios
+- Early demand signals are deterministic business rules, not statistical significance testing
 - Recurring payment detection is not implemented yet
 - Unusual transaction detection is not implemented yet
 - Data quality notes are not implemented yet

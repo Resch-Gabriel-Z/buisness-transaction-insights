@@ -7,12 +7,16 @@ import pandas as pd
 from .analysis import (
     business_line_summary,
     cashflow_summary,
+    early_seasonal_demand_summary,
     expense_breakdown,
     month_over_month_cashflow,
     monthly_cashflow,
     monthly_business_line_cashflow,
     revenue_sources,
+    seasonal_demand_by_month,
+    seasonal_product_summary,
     seasonal_pattern_summary,
+    seasonal_segment_summary,
     vendor_concentration,
 )
 
@@ -51,8 +55,13 @@ def _format_markdown_table(dataframe: pd.DataFrame) -> list[str]:
 def _format_summary_value(key: str, value: object) -> str:
     if value is None:
         return "None"
-    if isinstance(value, float) and ("income" in key or "cashflow" in key):
-        return _format_currency(value)
+    if isinstance(value, float):
+        if "percent" in key:
+            return _format_percent(value)
+        if "income" in key or "cashflow" in key or "contribution" in key:
+            return _format_currency(value)
+        if value.is_integer():
+            return str(int(value))
     return str(value)
 
 
@@ -67,6 +76,10 @@ def generate_basic_report(dataframe: pd.DataFrame, source_path: str | Path) -> s
     business_lines = business_line_summary(dataframe)
     monthly_business_lines = monthly_business_line_cashflow(dataframe)
     seasonal_summary = seasonal_pattern_summary(dataframe)
+    seasonal_monthly = seasonal_demand_by_month(dataframe)
+    seasonal_segments = seasonal_segment_summary(dataframe)
+    seasonal_products = seasonal_product_summary(dataframe)
+    early_demand = early_seasonal_demand_summary(dataframe)
     expenses = expense_breakdown(dataframe)
     revenue = revenue_sources(dataframe)
     vendors = vendor_concentration(dataframe)
@@ -120,6 +133,21 @@ def generate_basic_report(dataframe: pd.DataFrame, source_path: str | Path) -> s
         *[
             f"- {key.replace('_', ' ').capitalize()}: {_format_summary_value(key, value)}"
             for key, value in seasonal_summary.items()
+        ],
+        "",
+        "## Seasonal Demand by Month",
+        *_format_markdown_table(seasonal_monthly),
+        "",
+        "## Seasonal Customer Segments",
+        *_format_markdown_table(seasonal_segments),
+        "",
+        "## Seasonal Product Mix",
+        *_format_markdown_table(seasonal_products),
+        "",
+        "## Early Seasonal Demand Signals",
+        *[
+            f"- {key.replace('_', ' ').capitalize()}: {_format_summary_value(key, value)}"
+            for key, value in early_demand.items()
         ],
         "",
         "## Expense Breakdown",

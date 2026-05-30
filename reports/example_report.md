@@ -100,6 +100,48 @@
 - Seasonal products peak month: 2025-07
 - Seasonal products peak income: 103,225.18
 
+## Seasonal Demand by Month
+| month | income | expenses | net_contribution | transaction_count | income_transaction_count | units_sold |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2025-01 | 5,256.14 | 1,693.00 | 3,563.14 | 17 | 11 | 146.00 |
+| 2025-02 | 7,100.16 | 1,777.65 | 5,322.51 | 19 | 13 | 195.00 |
+| 2025-03 | 12,768.13 | 3,045.90 | 9,722.23 | 29 | 20 | 334.00 |
+| 2025-04 | 22,592.44 | 6,099.60 | 16,492.84 | 41 | 29 | 554.00 |
+| 2025-05 | 36,939.89 | 8,115.20 | 28,824.69 | 55 | 40 | 876.00 |
+| 2025-06 | 70,332.43 | 15,435.00 | 54,897.43 | 78 | 58 | 1,540.00 |
+| 2025-07 | 103,225.18 | 19,145.16 | 84,080.02 | 95 | 72 | 2,120.00 |
+| 2025-08 | 48,980.12 | 2,018.72 | 46,961.40 | 56 | 48 | 1,076.00 |
+
+## Seasonal Customer Segments
+| customer_segment | income | transaction_count | units_sold | share_of_seasonal_income_percent |
+| --- | --- | --- | --- | --- |
+| peak_season_buyers | 145,991.13 | 106 | 3,084.00 | 47.52% |
+| early_planners | 64,160.10 | 79 | 1,514.00 | 20.89% |
+| event_planners | 48,063.14 | 58 | 1,167.00 | 15.65% |
+| late_season_buyers | 39,809.84 | 44 | 872.00 | 12.96% |
+| regional_retailers | 9,170.28 | 4 | 204.00 | 2.99% |
+
+## Seasonal Product Mix
+| product_or_service | income | transaction_count | units_sold | share_of_seasonal_income_percent |
+| --- | --- | --- | --- | --- |
+| Outdoor Bundle | 154,721.05 | 94 | 2,402.00 | 50.37% |
+| Summer Party Kit | 106,196.33 | 97 | 2,288.00 | 34.57% |
+| Water Balloons | 46,277.11 | 100 | 2,151.00 | 15.06% |
+
+## Early Seasonal Demand Signals
+- Seasonal peak month: 2025-07
+- Seasonal peak income: 103,225.18
+- Pre peak income: 154,989.19
+- Pre peak transaction count: 171
+- Pre peak units sold: 3645
+- Pre peak income share of total seasonal income percent: 50.45%
+- Pre peak income share of peak income percent: 150.15%
+- Top pre peak customer segment: early_planners
+- Top pre peak product or service: Outdoor Bundle
+- Best non peak net contribution month: 2025-06
+- Best non peak net contribution: 54,897.43
+- Early demand signal: strong
+
 ## Expense Breakdown
 | category | total_expenses | share_of_expenses_percent | transaction_count |
 | --- | --- | --- | --- |

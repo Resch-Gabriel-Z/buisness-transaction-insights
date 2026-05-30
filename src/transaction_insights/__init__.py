@@ -3,12 +3,16 @@
 from .analysis import (
     business_line_summary,
     cashflow_summary,
+    early_seasonal_demand_summary,
     expense_breakdown,
     month_over_month_cashflow,
     monthly_cashflow,
     monthly_business_line_cashflow,
     revenue_sources,
+    seasonal_demand_by_month,
+    seasonal_product_summary,
     seasonal_pattern_summary,
+    seasonal_segment_summary,
     vendor_concentration,
 )
 from .loader import load_transactions
@@ -18,6 +22,7 @@ from .synthetic_data import generate_synthetic_transactions
 __all__ = [
     "cashflow_summary",
     "business_line_summary",
+    "early_seasonal_demand_summary",
     "expense_breakdown",
     "generate_basic_report",
     "load_transactions",
@@ -26,7 +31,10 @@ __all__ = [
     "monthly_business_line_cashflow",
     "revenue_sources",
     "save_report",
+    "seasonal_demand_by_month",
+    "seasonal_product_summary",
     "generate_synthetic_transactions",
     "seasonal_pattern_summary",
+    "seasonal_segment_summary",
     "vendor_concentration",
 ]

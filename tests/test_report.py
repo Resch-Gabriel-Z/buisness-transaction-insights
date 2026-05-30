@@ -19,6 +19,10 @@ def test_generate_basic_report_includes_expected_sections() -> None:
     assert "## Business Line Summary" in report
     assert "## Monthly Business Line Cashflow" in report
     assert "## Seasonal Pattern Summary" in report
+    assert "## Seasonal Demand by Month" in report
+    assert "## Seasonal Customer Segments" in report
+    assert "## Seasonal Product Mix" in report
+    assert "## Early Seasonal Demand Signals" in report
     assert "## Expense Breakdown" in report
     assert "## Revenue Sources" in report
     assert "## Vendor Concentration" in report
@@ -43,6 +47,14 @@ def test_generate_basic_report_includes_row_count_and_totals() -> None:
     assert "| 2025-07 | seasonal_products | 103,225.18 | 19,145.16 | 84,080.02 | 95 |" in report
     assert "- Seasonal products peak month: 2025-07" in report
     assert "- Seasonal products peak income: 103,225.18" in report
+    assert "| 2025-06 | 70,332.43 | 15,435.00 | 54,897.43 | 78 | 58 | 1,540.00 |" in report
+    assert "| early_planners | 64,160.10 | 79 | 1,514.00 | 20.89% |" in report
+    assert "| Outdoor Bundle | 154,721.05 | 94 | 2,402.00 | 50.37% |" in report
+    assert "- Pre peak income: 154,989.19" in report
+    assert "- Top pre peak customer segment: early_planners" in report
+    assert "- Top pre peak product or service: Outdoor Bundle" in report
+    assert "- Best non peak net contribution month: 2025-06" in report
+    assert "- Early demand signal: strong" in report
     assert "| Uncategorized | 189.60 | 0.27% | 1 |" in report
     assert "| Stripe | 245,057.86 | 48.64% | 262 |" in report
     assert "| Local Supplier | 35,248.05 | 49.76% | 49 |" in report

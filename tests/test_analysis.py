@@ -3,12 +3,16 @@ import pytest
 from transaction_insights.analysis import (
     business_line_summary,
     cashflow_summary,
+    early_seasonal_demand_summary,
     expense_breakdown,
     month_over_month_cashflow,
     monthly_cashflow,
     monthly_business_line_cashflow,
     revenue_sources,
+    seasonal_demand_by_month,
+    seasonal_product_summary,
     seasonal_pattern_summary,
+    seasonal_segment_summary,
     vendor_concentration,
 )
 from transaction_insights.loader import load_transactions
@@ -123,6 +127,76 @@ def test_seasonal_pattern_summary_detects_peak_months(dataframe) -> None:
         "seasonal_products_peak_month": "2025-07",
         "seasonal_products_peak_income": 103225.18,
     }
+
+
+def test_seasonal_demand_by_month_returns_expected_values(dataframe) -> None:
+    seasonal = seasonal_demand_by_month(dataframe)
+
+    assert seasonal["month"].tolist() == [
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+    ]
+    assert seasonal["income"].tolist() == pytest.approx(
+        [5256.14, 7100.16, 12768.13, 22592.44, 36939.89, 70332.43, 103225.18, 48980.12]
+    )
+    assert seasonal["units_sold"].tolist() == pytest.approx(
+        [146.0, 195.0, 334.0, 554.0, 876.0, 1540.0, 2120.0, 1076.0]
+    )
+    july = seasonal.loc[seasonal["month"] == "2025-07"].iloc[0]
+    assert july["income_transaction_count"] == 72
+    assert july["net_contribution"] == pytest.approx(84080.02)
+
+
+def test_seasonal_segment_summary_detects_important_segments(dataframe) -> None:
+    segments = seasonal_segment_summary(dataframe)
+
+    assert segments.iloc[0]["customer_segment"] == "peak_season_buyers"
+    assert "early_planners" in segments["customer_segment"].tolist()
+    early_planners = segments.loc[segments["customer_segment"] == "early_planners"].iloc[0]
+    assert early_planners["income"] == pytest.approx(64160.1)
+    assert early_planners["transaction_count"] == 79
+    assert early_planners["units_sold"] == pytest.approx(1514.0)
+
+
+def test_seasonal_product_summary_includes_expected_products(dataframe) -> None:
+    products = seasonal_product_summary(dataframe)
+
+    assert products["product_or_service"].tolist() == [
+        "Outdoor Bundle",
+        "Summer Party Kit",
+        "Water Balloons",
+    ]
+    water_balloons = products.loc[products["product_or_service"] == "Water Balloons"].iloc[0]
+    assert water_balloons["income"] == pytest.approx(46277.11)
+    assert water_balloons["transaction_count"] == 100
+    assert water_balloons["units_sold"] == pytest.approx(2151.0)
+
+
+def test_early_seasonal_demand_summary_returns_signal_metrics(dataframe) -> None:
+    summary = early_seasonal_demand_summary(dataframe)
+
+    assert summary["seasonal_peak_month"] == "2025-07"
+    assert summary["seasonal_peak_income"] == pytest.approx(103225.18)
+    assert summary["pre_peak_income"] == pytest.approx(154989.19)
+    assert summary["pre_peak_transaction_count"] == 171
+    assert summary["pre_peak_units_sold"] == pytest.approx(3645.0)
+    assert summary["pre_peak_income_share_of_total_seasonal_income_percent"] == pytest.approx(
+        50.45311522351849
+    )
+    assert summary["pre_peak_income_share_of_peak_income_percent"] == pytest.approx(
+        150.14668901521895
+    )
+    assert summary["top_pre_peak_customer_segment"] == "early_planners"
+    assert summary["top_pre_peak_product_or_service"] == "Outdoor Bundle"
+    assert summary["best_non_peak_net_contribution_month"] == "2025-06"
+    assert summary["best_non_peak_net_contribution"] == pytest.approx(54897.43)
+    assert summary["early_demand_signal"] == "strong"
 
 
 def test_expense_breakdown_uses_uncategorized_for_missing_category(dataframe) -> None:
