@@ -1,6 +1,6 @@
 [project]
 name = "business-transaction-insights"
-version = "0.1.0"
+version = "1.0.0"
 description = "A small CLI tool for generating business-oriented insights from transaction CSV files."
 requires-python = ">=3.11"
 dependencies = [

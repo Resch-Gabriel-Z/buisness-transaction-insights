@@ -1,5 +1,7 @@
 """Core package for business transaction insight reporting."""
 
+__version__ = "1.0.0"
+
 from .analysis import (
     business_line_summary,
     cashflow_summary,
