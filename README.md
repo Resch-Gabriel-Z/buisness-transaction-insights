@@ -29,6 +29,7 @@ Phase 3 adds time-trend and business-line analytics:
 - a Python CLI loads a synthetic transaction CSV with `pandas`
 - a Markdown report includes monthly trend analysis, month-over-month changes, business-line summaries, and simple seasonal pattern highlights
 - reusable analysis functions are available for cashflow, business-line, and time-series reporting
+- the example dataset is generated from a deterministic scenario-based synthetic data generator
 - focused tests cover CSV loading, analysis outputs, seasonal peaks, and report generation
 
 Recurring payments are not implemented yet. Unusual transaction detection is not implemented yet. Data quality notes are not implemented yet. No formal accounting margin calculation is performed. Net contribution is a simple analytical approximation based on inflows and outflows tagged to each `business_line`.
@@ -46,6 +47,26 @@ For editable local package installs:
 ```bash
 pip install -e .
 ```
+
+## Regenerating Example Data
+
+The example CSV is produced by a deterministic generator:
+
+```bash
+python scripts/generate_example_data.py
+```
+
+The generator intentionally creates:
+
+- recurring operational costs
+- seasonal product activity from January through August
+- early customer segments such as `early_planners`
+- peak-season customer segments such as `peak_season_buyers`
+- late-season customer segments such as `late_season_buyers`
+- one duplicate transaction ID
+- one missing category
+
+The generated dataset is large enough to support simple trend and segment analysis scenarios.
 
 ## Usage
 
@@ -68,7 +89,7 @@ pytest
 ## Current Limitations
 
 - The report uses simple deterministic summaries rather than deeper statistical interpretation
-- The synthetic dataset is intentionally small and simplified
+- The synthetic dataset is intentionally small, simplified, and generated for controlled analysis scenarios
 - Recurring payment detection is not implemented yet
 - Unusual transaction detection is not implemented yet
 - Data quality notes are not implemented yet

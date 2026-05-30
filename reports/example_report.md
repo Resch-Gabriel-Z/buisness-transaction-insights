@@ -2,133 +2,141 @@
 
 ## Overview
 - Dataset filename: `transactions.csv`
-- Number of rows: 80
-- Number of columns: 11
+- Number of rows: 492
+- Number of columns: 14
 
 ## Columns
-- Column names: transaction_id, date, account, description, counterparty, amount, currency, direction, category, payment_method, business_line
+- Column names: transaction_id, date, account, description, counterparty, amount, currency, direction, category, payment_method, business_line, customer_segment, product_or_service, units
 
 ## Date Range
-- Earliest date: 2025-01-03
+- Earliest date: 2025-01-01
 - Latest date: 2025-08-27
 
 ## Cashflow Summary
-- Total income: 103,241.85
-- Total expenses: 51,598.75
-- Net cashflow: 51,643.10
-- Transaction count: 80
-- Income transaction count: 29
-- Expense transaction count: 51
-- Average income transaction: 3,560.06
-- Average expense transaction: 1,011.74
+- Total income: 503,814.49
+- Total expenses: 70,838.83
+- Net cashflow: 432,975.66
+- Transaction count: 492
+- Income transaction count: 360
+- Expense transaction count: 132
+- Average income transaction: 1,399.48
+- Average expense transaction: 536.66
 
 ## Monthly Cashflow
 | month | income | expenses | net_cashflow | transaction_count |
 | --- | --- | --- | --- | --- |
-| 2025-01 | 9,130.50 | 2,913.55 | 6,216.95 | 10 |
-| 2025-02 | 11,890.75 | 2,593.10 | 9,297.65 | 10 |
-| 2025-03 | 10,335.20 | 10,272.95 | 62.25 | 10 |
-| 2025-04 | 15,085.40 | 14,586.45 | 498.95 | 10 |
-| 2025-05 | 13,100.00 | 3,243.25 | 9,856.75 | 10 |
-| 2025-06 | 14,700.00 | 7,340.10 | 7,359.90 | 10 |
-| 2025-07 | 16,200.00 | 8,116.75 | 8,083.25 | 10 |
-| 2025-08 | 12,800.00 | 2,532.60 | 10,267.40 | 10 |
+| 2025-01 | 24,506.14 | 3,340.00 | 21,166.14 | 29 |
+| 2025-02 | 24,530.16 | 3,618.25 | 20,911.91 | 31 |
+| 2025-03 | 37,808.13 | 4,701.90 | 33,106.23 | 42 |
+| 2025-04 | 49,102.44 | 7,761.60 | 41,340.84 | 54 |
+| 2025-05 | 64,669.89 | 9,783.20 | 54,886.69 | 68 |
+| 2025-06 | 98,132.43 | 17,110.00 | 81,022.43 | 91 |
+| 2025-07 | 131,645.18 | 20,827.16 | 110,818.02 | 108 |
+| 2025-08 | 73,420.12 | 3,696.72 | 69,723.40 | 69 |
 
 ## Month-over-Month Changes
 | month | income | expenses | net_cashflow | income_change | expenses_change | net_cashflow_change |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2025-01 | 9,130.50 | 2,913.55 | 6,216.95 | 0.00 | 0.00 | 0.00 |
-| 2025-02 | 11,890.75 | 2,593.10 | 9,297.65 | 2,760.25 | -320.45 | 3,080.70 |
-| 2025-03 | 10,335.20 | 10,272.95 | 62.25 | -1,555.55 | 7,679.85 | -9,235.40 |
-| 2025-04 | 15,085.40 | 14,586.45 | 498.95 | 4,750.20 | 4,313.50 | 436.70 |
-| 2025-05 | 13,100.00 | 3,243.25 | 9,856.75 | -1,985.40 | -11,343.20 | 9,357.80 |
-| 2025-06 | 14,700.00 | 7,340.10 | 7,359.90 | 1,600.00 | 4,096.85 | -2,496.85 |
-| 2025-07 | 16,200.00 | 8,116.75 | 8,083.25 | 1,500.00 | 776.65 | 723.35 |
-| 2025-08 | 12,800.00 | 2,532.60 | 10,267.40 | -3,400.00 | -5,584.15 | 2,184.15 |
+| 2025-01 | 24,506.14 | 3,340.00 | 21,166.14 | 0.00 | 0.00 | 0.00 |
+| 2025-02 | 24,530.16 | 3,618.25 | 20,911.91 | 24.02 | 278.25 | -254.23 |
+| 2025-03 | 37,808.13 | 4,701.90 | 33,106.23 | 13,277.97 | 1,083.65 | 12,194.32 |
+| 2025-04 | 49,102.44 | 7,761.60 | 41,340.84 | 11,294.31 | 3,059.70 | 8,234.61 |
+| 2025-05 | 64,669.89 | 9,783.20 | 54,886.69 | 15,567.45 | 2,021.60 | 13,545.85 |
+| 2025-06 | 98,132.43 | 17,110.00 | 81,022.43 | 33,462.54 | 7,326.80 | 26,135.74 |
+| 2025-07 | 131,645.18 | 20,827.16 | 110,818.02 | 33,512.75 | 3,717.16 | 29,795.59 |
+| 2025-08 | 73,420.12 | 3,696.72 | 69,723.40 | -58,225.06 | -17,130.44 | -41,094.62 |
 
 ## Business Line Summary
 | business_line | income | expenses | net_contribution | transaction_count | share_of_income_percent | share_of_expenses_percent |
 | --- | --- | --- | --- | --- | --- | --- |
-| advisory | 29,200.00 | 0.00 | 29,200.00 | 9 | 28.28% | 0.00% |
-| core_services | 28,200.00 | 2,234.50 | 25,965.50 | 18 | 27.31% | 4.33% |
-| seasonal_products | 45,841.85 | 31,490.65 | 14,351.20 | 34 | 44.40% | 61.03% |
-| operations | 0.00 | 17,873.60 | -17,873.60 | 19 | 0.00% | 34.64% |
+| seasonal_products | 307,194.49 | 57,330.23 | 249,864.26 | 390 | 60.97% | 80.93% |
+| core_services | 104,370.00 | 1,855.00 | 102,515.00 | 47 | 20.72% | 2.62% |
+| advisory | 92,250.00 | 0.00 | 92,250.00 | 30 | 18.31% | 0.00% |
+| operations | 0.00 | 11,653.60 | -11,653.60 | 25 | 0.00% | 16.45% |
 
 ## Monthly Business Line Cashflow
 | month | business_line | income | expenses | net_contribution | transaction_count |
 | --- | --- | --- | --- | --- | --- |
-| 2025-01 | advisory | 1,850.00 | 0.00 | 1,850.00 | 1 |
-| 2025-01 | core_services | 5,800.00 | 210.35 | 5,589.65 | 3 |
-| 2025-01 | operations | 0.00 | 1,248.00 | -1,248.00 | 2 |
-| 2025-01 | seasonal_products | 1,480.50 | 1,455.20 | 25.30 | 4 |
-| 2025-02 | advisory | 1,950.00 | 0.00 | 1,950.00 | 1 |
-| 2025-02 | core_services | 3,200.00 | 218.40 | 2,981.60 | 2 |
-| 2025-02 | operations | 0.00 | 1,437.60 | -1,437.60 | 3 |
-| 2025-02 | seasonal_products | 6,740.75 | 937.10 | 5,803.65 | 4 |
-| 2025-03 | advisory | 5,400.00 | 0.00 | 5,400.00 | 1 |
-| 2025-03 | core_services | 3,200.00 | 604.95 | 2,595.05 | 3 |
-| 2025-03 | operations | 0.00 | 8,948.00 | -8,948.00 | 4 |
-| 2025-03 | seasonal_products | 1,735.20 | 720.00 | 1,015.20 | 2 |
-| 2025-04 | advisory | 8,900.00 | 0.00 | 8,900.00 | 2 |
-| 2025-04 | core_services | 3,200.00 | 230.10 | 2,969.90 | 2 |
-| 2025-04 | operations | 0.00 | 1,248.00 | -1,248.00 | 2 |
-| 2025-04 | seasonal_products | 2,985.40 | 13,108.35 | -10,122.95 | 4 |
-| 2025-05 | advisory | 6,300.00 | 0.00 | 6,300.00 | 2 |
-| 2025-05 | core_services | 3,200.00 | 235.25 | 2,964.75 | 2 |
-| 2025-05 | operations | 0.00 | 1,248.00 | -1,248.00 | 2 |
-| 2025-05 | seasonal_products | 3,600.00 | 1,760.00 | 1,840.00 | 4 |
-| 2025-06 | core_services | 3,200.00 | 242.10 | 2,957.90 | 2 |
-| 2025-06 | operations | 0.00 | 1,248.00 | -1,248.00 | 2 |
-| 2025-06 | seasonal_products | 11,500.00 | 5,850.00 | 5,650.00 | 6 |
-| 2025-07 | core_services | 3,200.00 | 248.75 | 2,951.25 | 2 |
-| 2025-07 | operations | 0.00 | 1,248.00 | -1,248.00 | 2 |
-| 2025-07 | seasonal_products | 13,000.00 | 6,620.00 | 6,380.00 | 6 |
-| 2025-08 | advisory | 4,800.00 | 0.00 | 4,800.00 | 2 |
-| 2025-08 | core_services | 3,200.00 | 244.60 | 2,955.40 | 2 |
-| 2025-08 | operations | 0.00 | 1,248.00 | -1,248.00 | 2 |
-| 2025-08 | seasonal_products | 4,800.00 | 1,040.00 | 3,760.00 | 4 |
+| 2025-01 | advisory | 6,150.00 | 0.00 | 6,150.00 | 3 |
+| 2025-01 | core_services | 13,100.00 | 214.00 | 12,886.00 | 6 |
+| 2025-01 | operations | 0.00 | 1,433.00 | -1,433.00 | 3 |
+| 2025-01 | seasonal_products | 5,256.14 | 1,693.00 | 3,563.14 | 17 |
+| 2025-02 | advisory | 6,650.00 | 0.00 | 6,650.00 | 3 |
+| 2025-02 | core_services | 10,780.00 | 218.00 | 10,562.00 | 5 |
+| 2025-02 | operations | 0.00 | 1,622.60 | -1,622.60 | 4 |
+| 2025-02 | seasonal_products | 7,100.16 | 1,777.65 | 5,322.51 | 19 |
+| 2025-03 | advisory | 11,800.00 | 0.00 | 11,800.00 | 4 |
+| 2025-03 | core_services | 13,240.00 | 223.00 | 13,017.00 | 6 |
+| 2025-03 | operations | 0.00 | 1,433.00 | -1,433.00 | 3 |
+| 2025-03 | seasonal_products | 12,768.13 | 3,045.90 | 9,722.23 | 29 |
+| 2025-04 | advisory | 13,200.00 | 0.00 | 13,200.00 | 4 |
+| 2025-04 | core_services | 13,310.00 | 229.00 | 13,081.00 | 6 |
+| 2025-04 | operations | 0.00 | 1,433.00 | -1,433.00 | 3 |
+| 2025-04 | seasonal_products | 22,592.44 | 6,099.60 | 16,492.84 | 41 |
+| 2025-05 | advisory | 14,350.00 | 0.00 | 14,350.00 | 4 |
+| 2025-05 | core_services | 13,380.00 | 235.00 | 13,145.00 | 6 |
+| 2025-05 | operations | 0.00 | 1,433.00 | -1,433.00 | 3 |
+| 2025-05 | seasonal_products | 36,939.89 | 8,115.20 | 28,824.69 | 55 |
+| 2025-06 | advisory | 14,350.00 | 0.00 | 14,350.00 | 4 |
+| 2025-06 | core_services | 13,450.00 | 242.00 | 13,208.00 | 6 |
+| 2025-06 | operations | 0.00 | 1,433.00 | -1,433.00 | 3 |
+| 2025-06 | seasonal_products | 70,332.43 | 15,435.00 | 54,897.43 | 78 |
+| 2025-07 | advisory | 14,900.00 | 0.00 | 14,900.00 | 4 |
+| 2025-07 | core_services | 13,520.00 | 249.00 | 13,271.00 | 6 |
+| 2025-07 | operations | 0.00 | 1,433.00 | -1,433.00 | 3 |
+| 2025-07 | seasonal_products | 103,225.18 | 19,145.16 | 84,080.02 | 95 |
+| 2025-08 | advisory | 10,850.00 | 0.00 | 10,850.00 | 4 |
+| 2025-08 | core_services | 13,590.00 | 245.00 | 13,345.00 | 6 |
+| 2025-08 | operations | 0.00 | 1,433.00 | -1,433.00 | 3 |
+| 2025-08 | seasonal_products | 48,980.12 | 2,018.72 | 46,961.40 | 56 |
 
 ## Seasonal Pattern Summary
 - Strongest income month: 2025-07
 - Weakest income month: 2025-01
-- Strongest net cashflow month: 2025-08
-- Weakest net cashflow month: 2025-03
+- Strongest net cashflow month: 2025-07
+- Weakest net cashflow month: 2025-02
 - Top business line by income: seasonal_products
-- Top business line by net contribution: advisory
+- Top business line by net contribution: seasonal_products
 - Seasonal products peak month: 2025-07
-- Seasonal products peak income: 13,000.00
+- Seasonal products peak income: 103,225.18
 
 ## Expense Breakdown
 | category | total_expenses | share_of_expenses_percent | transaction_count |
 | --- | --- | --- | --- |
-| facilities | 17,900.00 | 34.69% | 3 |
-| rent | 9,600.00 | 18.61% | 8 |
-| equipment | 7,700.00 | 14.92% | 2 |
-| marketing | 5,185.00 | 10.05% | 8 |
-| inventory | 4,855.65 | 9.41% | 8 |
-| contractors | 3,930.00 | 7.62% | 5 |
-| cloud_infrastructure | 1,854.50 | 3.59% | 8 |
-| software | 384.00 | 0.74% | 8 |
-| Uncategorized | 189.60 | 0.37% | 1 |
+| inventory | 19,360.05 | 27.33% | 42 |
+| facilities | 15,698.40 | 22.16% | 6 |
+| contractors | 12,421.10 | 17.53% | 19 |
+| marketing | 9,850.68 | 13.91% | 32 |
+| rent | 9,600.00 | 13.55% | 8 |
+| cloud_infrastructure | 1,855.00 | 2.62% | 8 |
+| insurance | 1,480.00 | 2.09% | 8 |
+| software | 384.00 | 0.54% | 8 |
+| Uncategorized | 189.60 | 0.27% | 1 |
 
 ## Revenue Sources
 | counterparty | total_income | share_of_income_percent | transaction_count |
 | --- | --- | --- | --- |
-| Stripe | 30,541.85 | 29.58% | 8 |
-| Client A | 25,600.00 | 24.80% | 8 |
-| Client D | 15,300.00 | 14.82% | 3 |
-| Client B | 8,850.00 | 8.57% | 4 |
-| Client F | 6,800.00 | 6.59% | 1 |
-| Client C | 6,550.00 | 6.34% | 3 |
-| Client E | 5,400.00 | 5.23% | 1 |
-| Client G | 4,200.00 | 4.07% | 1 |
+| Stripe | 245,057.86 | 48.64% | 262 |
+| Client B | 29,890.00 | 5.93% | 14 |
+| Client D | 26,004.21 | 5.16% | 13 |
+| Client F | 25,700.00 | 5.10% | 5 |
+| Client A | 25,600.00 | 5.08% | 8 |
+| Client K | 24,087.50 | 4.78% | 9 |
+| Client I | 23,600.00 | 4.68% | 8 |
+| Client H | 21,200.00 | 4.21% | 8 |
+| Client G | 20,850.00 | 4.14% | 7 |
+| Client E | 18,550.00 | 3.68% | 6 |
+| Client J | 17,430.00 | 3.46% | 7 |
+| Client C | 13,800.00 | 2.74% | 6 |
+| Client L | 12,044.92 | 2.39% | 7 |
 
 ## Vendor Concentration
 | counterparty | total_expenses | share_of_expenses_percent | transaction_count |
 | --- | --- | --- | --- |
-| Local Supplier | 30,645.25 | 59.39% | 14 |
-| Office Landlord | 9,600.00 | 18.61% | 8 |
-| Meta Ads | 5,185.00 | 10.05% | 8 |
-| Freelance Designer | 3,930.00 | 7.62% | 5 |
-| AWS | 1,854.50 | 3.59% | 8 |
-| Google Workspace | 384.00 | 0.74% | 8 |
+| Local Supplier | 35,248.05 | 49.76% | 49 |
+| Freelance Designer | 12,421.10 | 17.53% | 19 |
+| Meta Ads | 9,850.68 | 13.91% | 32 |
+| Office Landlord | 9,600.00 | 13.55% | 8 |
+| AWS | 1,855.00 | 2.62% | 8 |
+| City Insurance Co | 1,480.00 | 2.09% | 8 |
+| Google Workspace | 384.00 | 0.54% | 8 |

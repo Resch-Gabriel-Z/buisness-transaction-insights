@@ -13,6 +13,7 @@ from .analysis import (
 )
 from .loader import load_transactions
 from .report import generate_basic_report, save_report
+from .synthetic_data import generate_synthetic_transactions
 
 __all__ = [
     "cashflow_summary",
@@ -25,6 +26,7 @@ __all__ = [
     "monthly_business_line_cashflow",
     "revenue_sources",
     "save_report",
+    "generate_synthetic_transactions",
     "seasonal_pattern_summary",
     "vendor_concentration",
 ]

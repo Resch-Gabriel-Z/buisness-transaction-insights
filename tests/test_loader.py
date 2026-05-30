@@ -9,7 +9,7 @@ def test_load_transactions_reads_csv() -> None:
     dataframe = load_transactions("examples/transactions.csv")
 
     assert not dataframe.empty
-    assert len(dataframe) >= 80
+    assert len(dataframe) >= 400
 
 
 def test_load_transactions_parses_date_column() -> None:
@@ -33,6 +33,9 @@ def test_load_transactions_includes_expected_columns() -> None:
         "category",
         "payment_method",
         "business_line",
+        "customer_segment",
+        "product_or_service",
+        "units",
     }
 
     assert expected_columns.issubset(set(dataframe.columns))
