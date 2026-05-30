@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Build artifacts
+build/
+dist/
+
+# Local data
+data/raw/
+data/processed/
+
+# Generated reports
+reports/*
+!reports/.gitkeep
+!reports/example_report.md
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
